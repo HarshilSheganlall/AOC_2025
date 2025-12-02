@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'org.eclipse.collections:eclipse-collections:11.1.0'
+    implementation 'org.eclipse.collections:eclipse-collections-api:11.1.0'
+
+}
+
+test {
+    useJUnitPlatform()
+}
