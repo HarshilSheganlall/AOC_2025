@@ -2,15 +2,14 @@ import org.apache.commons.lang3.tuple.Pair;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Day2 {
     public static void main(String[] args) throws IOException, URISyntaxException, InterruptedException {
         input in = new input("https://adventofcode.com/2025/day/2/input");
-        Part1(in);
+        //Part1(in);
+        Part2(in);
     }
 
     public static void Part1(input input){
@@ -59,11 +58,12 @@ public class Day2 {
         for (String range : ranges) {
             Pair<Long,Long> Irange= interpret(range);
             System.out.println(Irange);
-            hits.addAll( checkSymmetery(Irange));
+            hits.addAll( checkSequentialRepeating(Irange));
             //System.out.println(checkSymmetery(Irange));
         }
         System.out.println(hits);
-
+        Set<Long> set = new HashSet<>(hits);
+        hits=set.stream().toList();
         Long sum = 0L;
         for (Long hit: hits) {
             sum += hit;
@@ -75,11 +75,27 @@ public class Day2 {
         List<Long> hits= new ArrayList<>();
         for (long i = range.getLeft(); i <= range.getRight(); i++) {
             String sym=Long.toString(i);
-            Queue<Character> csym = new ArrayDeque<>();
-            for (int j = 0; j <=sym.length()/2; j++) {
-
+            for (int j = 1; j <=sym.length()/2; j++) {
+                //System.out.println("sym"+sym+"j"+j);
+                if (isRepeating(sym,j)) {
+                    hits.add(Long.valueOf(sym));
+                    System.out.println("added"+sym);
+                    //break;
+                }
             }
         }
         return hits;
     }
+
+    public static boolean isRepeating(String id, int length) {
+        if (length <= 0 || id.length() % length != 0) return false;
+        String check = id.substring(0, length);
+        for (int i = length; i < id.length(); i += length) {
+            if (!id.substring(i, i + length).equals(check)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 }
