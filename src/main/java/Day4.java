@@ -1,6 +1,3 @@
-import org.jgrapht.Graph;
-import org.jgrapht.graph.DefaultEdge;
-import org.jgrapht.graph.SimpleGraph;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -36,9 +33,9 @@ public class Day4 {
             }
         }
         System.out.println(hit);
-        for (int i = 0; i < grid.length; i++) {
+        for (Character[] characters : grid) {
             for (int j = 0; j < grid[1].length; j++) {
-                System.out.print(grid[i][j]);
+                System.out.print(characters[j]);
             }
             System.out.println();
         }
@@ -46,7 +43,7 @@ public class Day4 {
 
     public static void Part2(input input) {
         int hit=0;
-        boolean notchanged=false;
+        boolean notchanged;
         Character[][] grid= translateTo2d(input);
         do {
             notchanged=false;

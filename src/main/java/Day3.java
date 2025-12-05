@@ -27,7 +27,6 @@ public class Day3 {
             int highest = -1;
             int highestIndex=0;
             int secondHighest = 0;
-            boolean rev=false;
 
             for (int i=0;i<nums.length;i++) {
                 if (nums[i] > highest) {
@@ -63,7 +62,6 @@ public class Day3 {
         Long sum= 0L;
 
         for(String line : inputArr) {
-            int[] nums = line.chars().map(c -> c - '0').toArray();
 //            int maxJoltage;
 //            Pair <Integer,Integer>initial=findHighest(nums,0,nums.length-1);
 //            maxJoltage=initial.getLeft();
@@ -96,17 +94,6 @@ public class Day3 {
         System.out.println(sum);
     }
 
-    public static Pair<Integer,Integer> findHighest(int[] nums, int startIndex,int endIndex) {
-        int highest = -1;
-        int highestIndex=0;
-        for (int i=0;i<nums.length;i++) {
-            if (nums[i] > highest) {
-                highest = nums[i];
-                highestIndex = i;
-            }
-        }
-        return Pair.of(highest,highestIndex);
-    }
 
     public static String pickLargestKDigits(String s, int k) {
         int n = s.length();

@@ -23,7 +23,6 @@ public class Day5 {
     }
 
     public static void Part1(input input) {
-        String[] lines = input.input.split("\n");
         int hit=0;
         Pair<String[],String[]> sperated= separateRangeAndID(input);
         for (String id:sperated.getRight()) {

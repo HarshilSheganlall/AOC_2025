@@ -35,7 +35,7 @@ public class input{
 
     public String makeCall(String url) throws IOException, URISyntaxException, InterruptedException {
         String session_key="53616c7465645f5f1e368d721a124e5fbb1ea0c666d7525528aeee56a4aa7b50fc3c3b5d5ea15807dfa309e8a1447a5916c264a802886a318f9fe5e321a9de55";
-        try ( HttpClient client = HttpClient.newHttpClient();) {
+        try ( HttpClient client = HttpClient.newHttpClient()) {
 
             HttpRequest req = HttpRequest.newBuilder()
                     .uri(new URI(url))
