@@ -22,6 +22,10 @@ public class input{
         this.input=getInput(url);
     }
 
+    public void setInput(String input) {
+        this.input = input;
+    }
+
     public String getInput() {
         return input;
     }
