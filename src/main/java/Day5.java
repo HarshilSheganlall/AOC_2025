@@ -7,17 +7,6 @@ import java.util.*;
 public class Day5 {
     public static void main(String[] args) throws IOException, URISyntaxException, InterruptedException {
         input input = new input("https://adventofcode.com/2025/day/5/input");
-//        input.setInput("3-5\n" +
-//                "10-14\n" +
-//                "16-20\n" +
-//                "12-18\n" +
-//                "\n" +
-//                "1\n" +
-//                "5\n" +
-//                "8\n" +
-//                "11\n" +
-//                "17\n" +
-//                "32");
        // Part1(input);
         Part2(input);
     }
