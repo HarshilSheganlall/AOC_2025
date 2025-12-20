@@ -3,6 +3,7 @@ import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Day6 {
     public enum Operation{
@@ -59,17 +60,16 @@ public class Day6 {
     public static void Part2(input input) {
         String[] lines= input.input.split("\n");
         String[][] matrix = translateTo2d(input);
-        matrix=transpose(matrix);
-
-
-        Long sum=0L;
-        for (int i = 0; i <matrix.length; i++) {
-            Operation operation = Operation.fromSymbol(matrix[i][matrix[i].length-1].charAt(0));
-            String[] arr = Arrays.copyOf(matrix[i],matrix[i].length);
-            sum+= seprateProblemsAndCompute(arr,operation);
-            System.out.println(sum);
-
-        }
+//        matrix=transpose(matrix);
+//
+//
+//        Long sum=0L;
+//        for (int i = 0; i <matrix.length; i++) {
+//            Operation operation = Operation.fromSymbol(matrix[i][matrix[i].length-1].charAt(0));
+//            String[] arr = Arrays.copyOf(matrix[i],matrix[i].length);
+//            sum+= seprateProblemsAndCompute(arr,operation);
+//            System.out.println(sum);
+//        }
         //System.out.println(sum);
     }
 
@@ -88,7 +88,6 @@ public class Day6 {
             }
         }
 
-        String[] finalproblem= new String[problems.length];
         for (String[] line : grid) {
             for (int i = 0; i < line.length; i++) {
                 if (line[i]==null) {
@@ -98,24 +97,33 @@ public class Day6 {
         }
         System.out.println();
 
-        grid=shiftRightDiagonal(grid);
 
-        List<String> finallist=new ArrayList<>();
-        for (int i = 0; i <grid[0].length; i++) {
-        List<String> inlinproblem=new ArrayList<String>();
-            for (int j = 0; j < grid.length; j++) {
-                inlinproblem.add(grid[j][i]);
+        for (String[] line : grid) {
+            for (String word : line) {
+                System.out.print("{"+word+"}");
             }
-            String[] arr = shiftRightMax(inlinproblem.toArray(new String[0]));
-            finallist.add(String.join("", arr));
+            System.out.println();
         }
 
-        System.out.println(finallist);
 
-        System.out.println(operation.getSymbol());
-        result=computeArithmetic(finallist.toArray(new String[0]),operation);
+        result=computeArithmetic(intepret2d(grid),operation);
 
         return result;
+    }
+
+    public static String[] intepret2d(String[][] grid){
+        List<String> list=new ArrayList<String>();
+        for (int i = 0; i < grid[0].length; i++) {
+            StringBuilder num= new StringBuilder();
+            for (int j = 0; j < grid.length; j++) {
+                if (!Objects.equals(grid[j][i], "0")) {
+                    num.append(grid[j][i]);
+                }
+            }
+            list.add(num.toString());
+        }
+        System.out.println(Arrays.toString(list.toArray()));
+        return list.toArray(new String[0]);
     }
 
     public static String[] shiftRightMax(String[] arr) {
@@ -194,21 +202,29 @@ public class Day6 {
         if (sign == Operation.MULTIPLY) result= 1L;
         if (sign == Operation.DIVIDE) result= 1L;
 
-        for (int i = 0; i <problem.length; i++) {
-            if (sign == Operation.MULTIPLY){
-                //System.out.println(problem[i]);
-                result *= Integer.parseInt(problem[i]);
+        for (int i = 0; i < problem.length; i++) {
+
+            if (problem[i] == null || problem[i].isBlank()) {
+                problem[i] = "0";  // or continue;
             }
-            else if (sign == Operation.MINUS){
-                result -= Integer.parseInt(problem[i]);
+
+            int num = Integer.parseInt(problem[i]);
+
+            if (sign == Operation.MULTIPLY) {
+                result *= num;
             }
-            else if (sign == Operation.DIVIDE){
-                result /= Integer.parseInt(problem[i]);
-            }else if (sign == Operation.PLUS){
-                result += Integer.parseInt(problem[i]);
+            else if (sign == Operation.MINUS) {
+                result -= num;
+            }
+            else if (sign == Operation.DIVIDE) {
+                result /= num;
+            }
+            else if (sign == Operation.PLUS) {
+                result += num;
             }
         }
-        System.out.println("result"+result);
+
+        System.out.println("result: "+result);
         return result;
     }
 
@@ -223,12 +239,7 @@ public class Day6 {
                 result[j][i] = input[i][j];
             }
         }
-//        for (String[] line : result) {
-//            for (String word : line) {
-//                System.out.print("{"+word+"}");
-//            }
-//            System.out.println();
-//        }
+
         return result;
     }
 
@@ -238,26 +249,13 @@ public class Day6 {
 
 
         for (int i = 0; i <lines.length; i++) {
-            String[] row= lines[i].trim().split(" +");
+            String[] row= lines[i].split(" +");
             //System.out.println(lines[i]);
-            //System.out.println(Arrays.toString(row));
+            System.out.println(Arrays.toString(row));
             grid[i] = row;
         }
 
         return grid;
     }
-//    public static String[][] translateTo2dPart2(input input){
-//        String[] lines = input.input.split("\n");
-//        String[][] grid = new String[lines.length][lines[1].length()-1];
-//
-//
-//        for (int i = 0; i <lines.length; i++) {
-//            String[] row= lines[i].trim().split(" +");
-//            System.out.println(lines[i]);
-//            //System.out.println(Arrays.toString(row));
-//            grid[i] = row;
-//        }
-//
-//        return grid;
-//    }
+
 }
